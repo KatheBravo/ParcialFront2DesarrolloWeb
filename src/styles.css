@@ -1,0 +1,58 @@
+/*
+ * styles.css
+ * ----------
+ * Estilos globales (para toda la app). Se mantienen simples a propósito:
+ * solo lo necesario para que el formulario y la tabla se vean ordenados.
+ */
+body {
+  font-family: Arial, sans-serif;
+  margin: 24px;
+  color: #222;
+}
+
+h1 {
+  color: #2c5777;
+}
+
+/* Formulario: campos y botones en fila, con espacio entre ellos */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 4px;
+  background: #2c5777;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* Tabla de bibliotecas */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background: #eef3f7;
+}

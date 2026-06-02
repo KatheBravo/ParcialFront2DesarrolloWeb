@@ -1,0 +1,55 @@
+<!--
+  app.html
+  --------
+  Es la parte VISIBLE de la aplicación. Tiene dos secciones:
+    1) Un FORMULARIO para registrar (o editar) una biblioteca.
+    2) Una TABLA que muestra todas las bibliotecas guardadas.
+  Los datos y los botones se conectan con los métodos definidos en app.ts.
+-->
+<main>
+  <h1>Gestión de Bibliotecas</h1>
+
+  <!-- 1) FORMULARIO -> al enviarlo se ejecuta guardar() de app.ts.
+       [(ngModel)] enlaza cada campo con el objeto "biblioteca". -->
+  <form (ngSubmit)="guardar()">
+    <input placeholder="Nombre"      name="nombre"      [(ngModel)]="biblioteca.nombre"      required />
+    <input placeholder="Dirección"   name="direccion"   [(ngModel)]="biblioteca.direccion"   required />
+    <input placeholder="Teléfono"    name="telefono"    [(ngModel)]="biblioteca.telefono"    required />
+    <input placeholder="Responsable" name="responsable" [(ngModel)]="biblioteca.responsable" required />
+
+    <button type="submit">{{ editandoId === null ? 'Guardar' : 'Actualizar' }}</button>
+    <!-- El botón Cancelar solo aparece cuando se está editando. -->
+    @if (editandoId !== null) {
+      <button type="button" (click)="cancelar()">Cancelar</button>
+    }
+  </form>
+
+  <!-- 2) TABLA -> recorre la lista "bibliotecas" (cargada con listar() de app.ts). -->
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Dirección</th>
+      <th>Teléfono</th>
+      <th>Responsable</th>
+      <th>Acciones</th>
+    </tr>
+
+    @for (b of bibliotecas; track b.id) {
+      <tr>
+        <td>{{ b.id }}</td>
+        <td>{{ b.nombre }}</td>
+        <td>{{ b.direccion }}</td>
+        <td>{{ b.telefono }}</td>
+        <td>{{ b.responsable }}</td>
+        <td>
+          <button (click)="editar(b)">Editar</button>
+          <button (click)="eliminar(b.id)">Eliminar</button>
+        </td>
+      </tr>
+    } @empty {
+      <!-- Se muestra cuando no hay ninguna biblioteca registrada. -->
+      <tr><td colspan="6">No hay bibliotecas registradas.</td></tr>
+    }
+  </table>
+</main>
